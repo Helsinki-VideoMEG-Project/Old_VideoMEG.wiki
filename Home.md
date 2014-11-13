@@ -1,1 +1,1 @@
-Welcome to the VideoMEG wiki!
+Welcome to the Helsinki VideoMEG project's wiki! The Helsinki VideoMEG Project is about adding video recording to a magnetoencephalographic (MEG) procedures.
