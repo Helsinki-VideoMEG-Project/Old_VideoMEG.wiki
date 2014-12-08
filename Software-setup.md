@@ -3,7 +3,7 @@ Install Ubuntu 14.04 for amd64. Set up the system without swap, to avoid potenti
 
 It is highly recommended not to use any fancy things like lvm, raid, etc. since it will make recovering the data from the disk (if the need arises) easier. 
 
-During the installation when asked for the username and password, use 'videomeg' for the user name. This should create a user 'videomeg' with home folder '/home/videomeg', UID 1000 and administrative privileges.
+During the installation when asked for the username and password, use 'videomeg' for the user name. This should create a user 'videomeg' with home folder '/home/videomeg', UID 1000, and administrative privileges.
 
 Check the 'Log in automatically' button so that the user won't need to type the password at every boot.
 
