@@ -35,15 +35,45 @@ Next, clone the videoMEG GitHub repository to your computer:
 
 `git clone https://github.com/andreyzhd/VideoMEG.git`
 
-This should create a folder 'VideoMEG' in the 'videomeg' user's home directory and copy all the video-MEG files there.
+This should create a folder 'VideoMEG' in the 'videomeg' user's home directory and copy all the VideoMEG files there.
 
-### Set up the config files
-Create the directory ~/.config/Elekta:
+### Set up the config file
+The config file is the place where you specify different system parameters, such as video compression quality, audio sampling frequency, etc. Some of these parameters, like the JPEG compression quality, you can modify freely. Others, like the audio sampling rate, need to match you hardware, otherwise the software will not work.
+
+To set up the config file, first create the directory ~/.config/Elekta:
 
 `mkdir ~/.config/Elekta`
 
-Copy the config file VideoRecStation.conf to ~/.config/Elekta:
+Then copy the default config file to ~/.config/Elekta:
 
 `cp ~/VideoMEG/VideoRecStation/VideoRecStation.conf ~/.config/Elekta`
 
+You might need to modify the parameters 'frames\_per\_period', 'num\_periods', and 'sampling_rate' to make the VideoMEG software work on your system. You can try to guess the correct values for these parameters by looking at the output of `openpcm`:
+
+`~/VideoMEG/Third_Party/Alsa/openpcm`
+
+### Set up the firewire drivers
+For interfacing the video camera we use 'AVT Fire4Linux' package provided by the camera manufacturer (www.alliedvisiontec.com). The package can be either downloaded from the manufacturer's site (use the Ubuntu 64 bit version) or from the 'Third_Party' folder. Fire4Linux seems to contain slightly modified versions of standard Linux 'libdc1394-\*' packages + a test application called cc1394. You can try using standard 'libdc1394-\*' packages from Ubuntu repository instead, it will probably work equally well.
+
+To install the drivers just install all the deb packages from the tar archive except the ones that have 'dbg' in the name (to reduce the chances of using the debug version instead of the release one by mistake). Note that you also need to install the package 'libraw1394-dev' from the standard Ubuntu repositories as some of the Fire4Linux packages depend on it.
+
+You can install the drivers by running:
+
+`sudo apt-get install libraw1394-dev`
+
+`cd ~/VideoMEG/Third\_Party`
+
+`tar -xf AVTFire4Linux3v0\_amd64-Ubuntu.deb.tar`
+
+`cd AVTFire4Linux3v0\_amd64-Ubuntu\_deb`
+
+`rm \*dbg\*`
+
+`sudo dpkg -i \*.deb`
+
+`cd ..`
+ 
+`rm -rf AVTFire4Linux3v0_amd64-Ubuntu_deb`
+
+After installing the drivers connect the camera to the firewire card and run cc1394. You should be able to start/stop the camera, see the video feed, etc. Note that by default gain and exposure time are set to minimal possible values, you need to adjust these to see anything.
 
