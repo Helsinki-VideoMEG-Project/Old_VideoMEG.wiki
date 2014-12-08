@@ -97,8 +97,8 @@ Make sure that SyncDaemon program works. Run
 The number 12304 above (12304 decimal = 3010 hex) specifies the address that is used for accessing the parallel port. The address should be specified in decimal notation. Depending on your hardware, you might want to use 12304, 888 (378 hex), 632 (278 hex), 956 (3BC hex), or something else.  The command ´cat /proc/ioports | grep parport´ may be useful for finding out the correct number.
 
 Check that:
-1. SyncDaemon produces no error messages
-2. after a short period of time (less than a few minutes) it starts outputting timing pulses (a train of pulses every 10 seconds) to the parallel port
+    1. SyncDaemon produces no error messages
+    2. after a short period of time (less than a few minutes) it starts outputting timing pulses (a train of pulses every 10 seconds) to the parallel port
 
 If the above works, configure the system to run SyncDaemon automatically at the startup. For that add a line:
 
