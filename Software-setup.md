@@ -102,7 +102,7 @@ Check that:
 
 If the above works, configure the system to run SyncDaemon automatically at the startup. For that add a line:
 
-´nohup ~videomeg/VideoMEG/SyncDaemon/Release/SyncDaemon 12304 255 &´
+`nohup ~videomeg/VideoMEG/SyncDaemon/Release/SyncDaemon 12304 255 &`
 
 to /etc/rc.local. After rebooting SyncDaemon should be in the list of running processes and computer's parallel port should output timing pulses.
 
