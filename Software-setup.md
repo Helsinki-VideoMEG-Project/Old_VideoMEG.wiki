@@ -40,7 +40,7 @@ Next, clone the VideoMEG GitHub repository to your computer:
 This should create a folder 'VideoMEG' in the 'videomeg' user's home directory and copy all the VideoMEG files there.
 
 ### Set up the config file
-The config file is the place where you specify different system parameters, such as video compression quality, audio sampling frequency, etc. Some of these parameters, like the JPEG compression quality, you can modify freely. Others, like the audio sampling rate, need to match you hardware, otherwise the software will not work.
+The config file is the place where you specify different system parameters, such as video compression quality, audio sampling frequency, etc. Some of these parameters, like the compression quality, you can modify freely. Others, like the audio sampling rate, need to match you hardware, otherwise the software will not work.
 
 To set up the config file, first create the directory ~/.config/Elekta:
 
