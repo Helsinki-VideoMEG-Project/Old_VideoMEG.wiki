@@ -48,7 +48,7 @@ Then copy the default config file to ~/.config/Elekta:
 
 `cp ~/VideoMEG/VideoRecStation/VideoRecStation.conf ~/.config/Elekta`
 
-You might need to modify the parameters 'frames\_per\_period', 'num\_periods', and 'sampling_rate' to make the VideoMEG software work on your system. You can try to guess the correct values for these parameters by looking at the output of `openpcm`:
+You might need to modify the parameters 'frames\_per\_period', 'num\_periods', and 'sampling_rate' to make the VideoMEG software work on your system. You can try to guess the correct values for these parameters by looking at the output of openpcm:
 
 `~/VideoMEG/Third_Party/Alsa/openpcm`
 
@@ -61,15 +61,15 @@ You can install the drivers by running:
 
 `sudo apt-get install libraw1394-dev`
 
-`cd ~/VideoMEG/Third\_Party`
+`cd ~/VideoMEG/Third_Party`
 
-`tar -xf AVTFire4Linux3v0\_amd64-Ubuntu.deb.tar`
+`tar -xf AVTFire4Linux3v0_amd64-Ubuntu.deb.tar`
 
-`cd AVTFire4Linux3v0\_amd64-Ubuntu\_deb`
+`cd AVTFire4Linux3v0_amd64-Ubuntu_deb`
 
-`rm \*dbg\*`
+`rm *dbg*`
 
-`sudo dpkg -i \*.deb`
+`sudo dpkg -i *.deb`
 
 `cd ..`
  
