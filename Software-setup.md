@@ -9,7 +9,7 @@ Check the 'Log in automatically' button so that the user won't need to type the 
 
 Make sure the computer is connected to the Internet. You should be able to browse the Internet and run a package manager (e.g. apt or synaptic).
 
-**Note: The rest of the installation should be done from the 'videomeg' user account.**
+**NOTE: The rest of the installation should be done from the 'videomeg' user account.**
 
 ### Do some post-setup configuration
 Disable the screensaver/monitor sleep.
