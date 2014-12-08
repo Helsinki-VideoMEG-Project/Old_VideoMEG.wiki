@@ -31,7 +31,7 @@ First, install git:
 
 `sudo apt-get install git`
 
-Next, clone the videoMEG GitHub repository to your computer:
+Next, clone the VideoMEG GitHub repository to your computer:
 
 `cd ~`
 
