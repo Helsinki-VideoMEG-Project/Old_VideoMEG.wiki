@@ -19,30 +19,30 @@ Run the software update:
 `sudo apt-get upgrade`
 
 Disable pulseaudio:  
-`sudo sh -c "echo 'manual' > /etc/init/pulseaudio.override"`  
+`sudo sh -c "echo 'manual' > /etc/init/pulseaudio.override"`
+
 You might need to restart the computer for the changes to take effect.
 
 ### Copy the software to your computer
 First, install git:  
-`sudo apt-get install git`  
+`sudo apt-get install git`
+
 Next, clone the VideoMEG GitHub repository to your computer:  
 `cd ~`  
-`git clone https://github.com/andreyzhd/VideoMEG.git`  
+`git clone https://github.com/andreyzhd/VideoMEG.git`
+
 This should create a folder 'VideoMEG' in the 'videomeg' user's home directory and copy all the VideoMEG files there.
 
 ### Set up the config file
 The config file is the place where you specify different system parameters, such as video compression quality, audio sampling frequency, etc. Some of these parameters, like the compression quality, you can modify freely. Others, like the audio sampling rate, need to match you hardware, otherwise the software will not work.
 
-To set up the config file, first create the directory ~/.config/Elekta:
-
+To set up the config file, first create the directory ~/.config/Elekta:  
 `mkdir ~/.config/Elekta`
 
-Then copy the default config file to ~/.config/Elekta:
-
+Then copy the default config file to ~/.config/Elekta:  
 `cp ~/VideoMEG/VideoRecStation/VideoRecStation.conf ~/.config/Elekta`
 
-You might need to modify the parameters 'frames\_per\_period', 'num\_periods', and 'sampling_rate' to make the VideoMEG software work on your system. You can try to guess the correct values for these parameters by looking at the output of openpcm:
-
+You might need to modify the parameters 'frames\_per\_period', 'num\_periods', and 'sampling_rate' to make the VideoMEG software work on your system. You can try to guess the correct values for these parameters by looking at the output of openpcm:  
 `~/VideoMEG/Third_Party/Alsa/openpcm`
 
 ### Set up the firewire drivers
@@ -50,22 +50,14 @@ For interfacing the video camera we use 'AVT Fire4Linux' package provided by the
 
 To install the drivers just install all the deb packages from the tar archive except the ones that have 'dbg' in the name (to reduce the chances of using the debug version instead of the release one by mistake). Note that you also need to install the package 'libraw1394-dev' from the standard Ubuntu repositories as some of the Fire4Linux packages depend on it.
 
-You can install the drivers by running:
-
-`sudo apt-get install libraw1394-dev`
-
-`cd ~/VideoMEG/Third_Party`
-
-`tar -xf AVTFire4Linux3v0_amd64-Ubuntu.deb.tar`
-
-`cd AVTFire4Linux3v0_amd64-Ubuntu_deb`
-
-`rm *dbg*`
-
-`sudo dpkg -i *.deb`
-
-`cd ..`
- 
+You can install the drivers by running:  
+`sudo apt-get install libraw1394-dev`  
+`cd ~/VideoMEG/Third_Party`  
+`tar -xf AVTFire4Linux3v0_amd64-Ubuntu.deb.tar`  
+`cd AVTFire4Linux3v0_amd64-Ubuntu_deb`  
+`rm *dbg*`  
+`sudo dpkg -i *.deb`  
+`cd ..`   
 `rm -rf AVTFire4Linux3v0_amd64-Ubuntu_deb`
 
 After installing the drivers, connect the camera to the firewire card and run cc1394. You should be able to start/stop the camera, see the video feed, etc. Note that by default gain and exposure time are set to minimal possible values, you need to adjust these to see anything.
@@ -74,15 +66,12 @@ After installing the drivers, connect the camera to the firewire card and run cc
 Create the folder for storing audio and video data. The folder name is specified in the ~/.config/Elekta/VideoRecStation.conf file. The file has a line “data\_storage\_path=...”, containing a name of a folder that should be created. Make sure the folder is writable by the videomeg user.
 
 ### Set up process priority permissions
-The program needs permissions to elevate process static priorities to work properly. You need to give this permissions to the user videomeg. This can be done by adding the line
-
-`videomeg - rtprio 95`
-
+The program needs permissions to elevate process static priorities to work properly. You need to give this permissions to the user videomeg. This can be done by adding the line  
+`videomeg - rtprio 95`  
 to /etc/security/limits.conf. You might need to restart the computer for the changes to take effect. If the permissions are not properly set, the video-MEG software will work anyway, but will print a warning message to the command line.
 
 ### Set up the SyncDaemon
-Make sure that SyncDaemon program works. Run
-
+Make sure that SyncDaemon program works. Run  
 `sudo ~/VideoMEG/SyncDaemon/Release/SyncDaemon 12304 255`
 
 The number 12304 above (12304 decimal = 3010 hex) specifies the address that is used for accessing the parallel port. The address should be specified in decimal notation. Depending on your hardware, you might want to use 12304, 888 (378 hex), 632 (278 hex), 956 (3BC hex), or something else.  The command ´cat /proc/ioports | grep parport´ may be useful for finding out the correct number.
@@ -94,14 +83,12 @@ Check that:
 2. after a short period of time (less than a few minutes) it starts outputting timing pulses (a train of 
 pulses every 10 seconds) to the parallel port
 
-If the above works, configure the system to run SyncDaemon automatically at the startup. For that add a line:
-
+If the above works, configure the system to run SyncDaemon automatically at the startup. For that add a line:  
 `nohup ~videomeg/VideoMEG/SyncDaemon/Release/SyncDaemon 12304 255 &`
 
 to /etc/rc.local. After rebooting SyncDaemon should be in the list of running processes and computer's parallel port should output timing pulses.
 
 ### Run the video-MEG software
-If everything was set up properly you should be able to run the software by executing
-
+If everything was set up properly you should be able to run the software by executing  
 `~/VideoMEG/VideoRecStation/Release/VideoRecStation`
 
