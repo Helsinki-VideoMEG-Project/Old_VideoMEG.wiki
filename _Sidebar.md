@@ -1,2 +1,2 @@
 [Home](Home)  
-[Installing the software](Software setup)  
+[Installing the software](Installing the software)  
