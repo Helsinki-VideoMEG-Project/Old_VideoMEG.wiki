@@ -1,3 +1,4 @@
 [Home](Home)
-Recording video
+
+[Recording video]()
 Analyzing video
