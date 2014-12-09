@@ -1,4 +1,5 @@
-[Home](Home)
-
-[Recording video](Software setup)
-Analyzing video
+* [Home](Home)
+* Recording video
+** Installing the hardware
+** [Installing the software](Software setup)
+* Analyzing video
