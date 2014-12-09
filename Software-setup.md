@@ -14,27 +14,20 @@ Make sure the computer is connected to the Internet. You should be able to brows
 ### Do some post-setup configuration
 Disable the screensaver/monitor sleep.
 
-Run the software update:
-
+Run the software update:  
 `sudo apt-get update`  
-`sudo apt-get upgrade`  
-Disable pulseaudio:Install Ubuntu 14.04 for amd64. Set up the system without swap, to avoid potential performance issues.
+`sudo apt-get upgrade`
 
-`sudo sh -c "echo 'manual' > /etc/init/pulseaudio.override"`
-
+Disable pulseaudio:  
+`sudo sh -c "echo 'manual' > /etc/init/pulseaudio.override"`  
 You might need to restart the computer for the changes to take effect.
 
 ### Copy the software to your computer
-First, install git:
-
-`sudo apt-get install git`
-
-Next, clone the VideoMEG GitHub repository to your computer:
-
-`cd ~`
-
-`git clone https://github.com/andreyzhd/VideoMEG.git`
-
+First, install git:  
+`sudo apt-get install git`  
+Next, clone the VideoMEG GitHub repository to your computer:  
+`cd ~`  
+`git clone https://github.com/andreyzhd/VideoMEG.git`  
 This should create a folder 'VideoMEG' in the 'videomeg' user's home directory and copy all the VideoMEG files there.
 
 ### Set up the config file
