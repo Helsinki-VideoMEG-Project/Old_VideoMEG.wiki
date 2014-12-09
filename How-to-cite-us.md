@@ -1,0 +1,1 @@
+Install Ubuntu 14.04 for amd64. Set up the system without swap, to avoid potential performance issues.
