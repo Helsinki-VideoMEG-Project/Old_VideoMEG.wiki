@@ -1,4 +1,4 @@
 [Home](Home)
 
-[Recording video]()
+[Recording video](Software setup)
 Analyzing video
