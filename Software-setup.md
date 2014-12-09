@@ -16,11 +16,9 @@ Disable the screensaver/monitor sleep.
 
 Run the software update:
 
-`sudo apt-get update`
-
-`sudo apt-get upgrade`
-
-Disable pulseaudio:
+`sudo apt-get update`  
+`sudo apt-get upgrade`  
+Disable pulseaudio:Install Ubuntu 14.04 for amd64. Set up the system without swap, to avoid potential performance issues.
 
 `sudo sh -c "echo 'manual' > /etc/init/pulseaudio.override"`
 
