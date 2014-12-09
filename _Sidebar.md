@@ -1,2 +1,3 @@
-* Recording video
-* Analyzing video
+[Home](Home)
+Recording video
+Analyzing video
