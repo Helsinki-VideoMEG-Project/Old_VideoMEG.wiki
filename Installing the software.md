@@ -86,7 +86,14 @@ If the above works, configure the system to run SyncDaemon automatically at the 
 
 to /etc/rc.local. After rebooting SyncDaemon should be in the list of running processes and computer's parallel port should output timing pulses.
 
-### Run the video-MEG software
+### Run the VideoMEG software
 If everything was set up properly you should be able to run the software by executing  
 `~/VideoMEG/VideoRecStation/Release/VideoRecStation`
+
+### Add the VideoMEG to the system path
+`sudo ln -s ~/VideoMEG/VideoRecStation/Release/VideoRecStation /usr/local/bin/VideoRecStation`
+
+### Add the VideoMEG to the Science section of Dash
+`cp ~/VideoMEG/VideoRecStation/VideoRecStation.desktop ~/.local/share/applications`  
+Navigate the file browser to `~/.local/share/applications` and double-click the VideoRecStation icon. This should start the application. The VideoRecStation icon should appear on the Unity toolbar. Right-click the icon and select "Lock to Launcher".
 
