@@ -1,0 +1,1 @@
+You have a lot of different options for assembling the video recording hardware. You can use different number of cameras, different camera and lense models, etc.
