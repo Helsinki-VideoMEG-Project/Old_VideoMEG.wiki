@@ -1,4 +1,4 @@
-[Home](Home.md)  
+[Home](Home)  
 [Why use video?](Why-use-video)  
 [Recording video-MEG](Recording-video-MEG)  
 - [Assembling the hardware](Assembling-the-hardware)  
