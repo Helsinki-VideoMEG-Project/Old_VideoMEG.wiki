@@ -9,9 +9,9 @@ The camera is available in black-and-white and color versions. The video recordi
   - how wide or narrow view of the participant and the surroundings you want to have
 
   Once you know the above two paramters, you can calculate the vieving angle you need (or, more exactly, the two viewing angles, since the angle is specified separately for the vertical and horisontal directions). The exact details of the calculation are left as an excercise for the reader.  
-  After you decide which viewing angle you want, you select the lens accordingly. Note that the same lense will have different viewing angles for different sensor sizes (for Singray F-033 the size is *Type 1/2*). Also, it may be a smart idea to buy a varifocal or zoom lense that allows adjusting the viewing angle within a certain range.
+  After you decide which viewing angle you want, you select the lens accordingly. Note that the same lense will have different viewing angles for different sensor sizes (for Singray F-033 the size is *Type 1/2*). Also, it may be a smart idea to buy a zoom lense that allows adjusting the viewing angle within a certain range.
   Additionally, if you want the IR capabilties, make sure that the lens is IR-corrected.  
- One possible choice for the lense is Ikegami TTV4012M-IR ([you can try to get more info from here](http://www.ikegami.de/ttv-lens-series/articles/ttv-lens-series.html)). It's varifocal, seems to have a reasonable range of viewing angles, and is IR-corrected.  
+ One possible choice for the lense is Ikegami TTV4012M-IR ([you can try to get more info from here](http://www.ikegami.de/ttv-lens-series/articles/ttv-lens-series.html)). It's a zoom lens, seems to have a reasonable range of viewing angles, and is IR-corrected.  
 3. **Power supply for the camera.** You can get it from the camera manufacturer. Make sure that the cable is long enough for your setup.  
 4. **Optical fiber fo connecting the camera to the computer.** You can get it from the camera manufacturer.  
 5. **Mount adapter plate for the camera.** You probably want to mount the camera on a tripod or wall mount. Most of these use 1/4-20 UNC thread nowdays. To mount the camera on one of these, you will need an adapter plate that can be ordered from the camera manufacturer.  
