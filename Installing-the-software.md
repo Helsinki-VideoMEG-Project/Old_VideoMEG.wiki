@@ -1,15 +1,11 @@
 ### Install the operating system
-Install Ubuntu 14.04 for amd64. Set up the system without swap, to avoid potential performance issues.
+Install Ubuntu 16.04 for amd64. Set up the system without swap, to avoid potential performance issues.
 
 It is highly recommended not to use any fancy things like lvm, raid, etc. since it will make recovering the data from the disk (if the need arises) easier. 
 
-During the installation when asked for the username and password, use 'videomeg' for the user name. This should create a user 'videomeg' with home folder '/home/videomeg', UID 1000, and administrative privileges.
-
-Check the 'Log in automatically' button so that the user won't need to type the password at every boot.
-
 Make sure the computer is connected to the Internet. You should be able to browse the Internet and run a package manager (e.g. apt or synaptic).
 
-**NOTE: The rest of the installation should be done from the 'videomeg' user account.**
+**NOTE: The rest of this document assumes that the installation is performed from the 'videomeg' user account. If you run it from another account you'll need to modify the commands accordingly**
 
 ### Do some post-setup configuration
 Disable the screensaver/monitor sleep.
@@ -96,4 +92,7 @@ If everything was set up properly you should be able to run the software by exec
 ### Add the VideoMEG to the Science section of Dash
 `cp ~/VideoMEG/VideoRecStation/VideoRecStation.desktop ~/.local/share/applications`  
 Navigate the file browser to `~/.local/share/applications` and double-click the VideoRecStation icon. This should start the application. The VideoRecStation icon should appear on the Unity toolbar. Right-click the icon and select "Lock to Launcher".
+
+### Set up the development environment (optional)
+`sudo apt-get install libjpeg8-dev libasound2-dev qtcreator`
 
