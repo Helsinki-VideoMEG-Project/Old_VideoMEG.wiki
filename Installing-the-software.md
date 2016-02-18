@@ -62,9 +62,17 @@ After installing the drivers, connect the camera to the firewire card and run cc
 Create the folder for storing audio and video data. The folder name is specified in the ~/.config/Elekta/VideoRecStation.conf file. The file has a line “data\_storage\_path=...”, containing a name of a folder that should be created. Make sure the folder is writable by the videomeg user.
 
 ### Set up process priority permissions
-The program needs permissions to elevate process static priorities to work properly. You need to give this permissions to the user videomeg. This can be done by adding the line  
-`videomeg - rtprio 95`  
-to /etc/security/limits.conf. You might need to restart the computer for the changes to take effect. If the permissions are not properly set, the video-MEG software will work anyway, but will print a warning message to the command line.
+The program needs permissions to elevate process static priorities to work properly. You need to give this permissions to every user that is going to run the program. To achieve this, first create a group 'videomegusers'
+`sudo addgroup videomegusers`  
+
+Next, give all the users in the 'videomegusers' group permisions to elevate their processes priority. For that, add the line  
+`@videomegusers - rtprio 95`  
+to /etc/security/limits.conf. 
+
+Finally, add each user that needs to run the program to the group 'videomegusers'
+`sudo adduser <user> videomegusers`
+
+You might need to restart the computer for the changes to take effect. If the permissions are not properly set, the video-MEG software will work anyway, but will print a warning message to the command line.
 
 ### Set up the SyncDaemon
 Make sure that SyncDaemon program works. Run  
