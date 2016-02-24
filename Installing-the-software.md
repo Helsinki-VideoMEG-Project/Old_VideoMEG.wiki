@@ -1,3 +1,7 @@
+Video recording software runs on Linux. It has been tested with Ubuntu 16.04 LTS (64-bit desktop version). It might or might not work with other versions of Linux.
+
+You can use software from different user accounts (however, you cannot run multiple instances of the software simultaneously), with each account having it's own configuration, ownership of the recorded files, etc. Software installation consists of system-wide installation and user-specific configuration for each user account that needs to run videoMEG recordings.
+
 ## System-wide installation
 ### Install the operating system
 Install Ubuntu 16.04 for amd64. Set up the system without swap, to avoid potential performance issues.
@@ -17,7 +21,7 @@ Run the software update:
 Download the release zip file to to your computer. The rest of this document assumes that you have downloaded the file VideoMEG-0.1.zip to your /tmp folder. If you use another release file, you'll need to modify commands accordingly.
 
 Unzip the file to /opt:  
-`cd /opt`
+`cd /opt`  
 `sudo unzip /tmp/VideoMEG-0.1.zip`
 
 This should create a folder VideoMEG-0.1 containing all the VideoMEG software in /opt.
@@ -71,7 +75,7 @@ If the above works, configure the system to run SyncDaemon automatically at the 
 
 to /etc/rc.local. After rebooting SyncDaemon should be in the list of running processes and computer's parallel port should output timing pulses.
 
-## Per-user configuration
+## User-specific configuration
 ### Set up the config file
 The config file is the place where you specify different system parameters, such as video compression quality, audio sampling frequency, etc. Some of these parameters, like the compression quality, you can modify freely. Others, like the audio sampling rate, need to match you hardware, otherwise the software will not work.
 
