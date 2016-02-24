@@ -41,7 +41,7 @@ To install the drivers just install all the deb packages from the tar archive ex
 After installing the drivers, connect the camera to the firewire card and run cc1394. You should be able to start/stop the camera, see the video feed, etc. Note that by default gain and exposure time are set to minimal possible values, you need to adjust these to see anything.
 
 ### Set up process priority permissions
-The program needs permissions to elevate process static priorities to work properly. You need to give this permissions to every user that is going to run the program. To achieve this, create a group videomegusers
+The program needs permissions to elevate process static priorities to work properly. You need to give this permissions to every user that is going to run the program. To achieve this, create a group videomegusers:  
 `sudo addgroup videomegusers`  
 
 and give all the users in the videomegusers group permisions to elevate their processes priority. For that, add the line  
