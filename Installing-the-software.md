@@ -27,7 +27,8 @@ Unzip the file to /opt:
 This should create a folder VideoMEG-0.1 containing all the VideoMEG software in /opt.
 
 ### Set up the firewire drivers
-For interfacing the video camera we use AVT Fire4Linux package provided by the camera manufacturer (www.alliedvisiontec.com). You can find the package in the Third_Party folder. Fire4Linux seems to contain slightly modified versions of standard Linux libdc1394-\* packages + a test application called cc1394. **NOTE: as an alternative, you can try using standard libdc1394-\* packages from Ubuntu repository. It seems to work equally well, however, you cc1394 will not work with these. You can use Linux application called coriander instead.**
+For interfacing the video camera we use AVT Fire4Linux package provided by the camera manufacturer (www.alliedvisiontec.com). You can find the package in the Third_Party folder. Fire4Linux seems to contain slightly modified versions of standard Linux libdc1394-\* packages + a test application called cc1394.  
+**NOTE: as an alternative, you can try using standard libdc1394-\* packages from Ubuntu repository. It seems to work equally well, however, you cc1394 will not work with these. You can use Linux application called coriander instead.**
 
 To install the drivers just install all the deb packages from the tar archive except the ones that have 'dbg' in the name (to reduce the chances of using the debug version instead of the release one by mistake). Note that you also need to install the package 'libraw1394-dev' from the standard Ubuntu repositories as some of the Fire4Linux packages depend on it.
 
@@ -50,7 +51,7 @@ to /etc/security/limits.conf.
 
 ### Set up the SyncDaemon
 Make sure that SyncDaemon program works. Run  
-`sudo ~/VideoMEG/SyncDaemon/Release/SyncDaemon 12304 255`
+`sudo /opt/VideoMEG-0.1/SyncDaemon/Release/SyncDaemon 12304 255`
 
 The number 12304 above (12304 decimal = 3010 hex) specifies the address that is used for accessing the parallel port. The address should be specified in decimal notation. Depending on your hardware, you might want to use 12304, 888 (378 hex), 632 (278 hex), 956 (3BC hex), or something else.  The command ´cat /proc/ioports | grep parport´ may be useful for finding out the correct number.
 
@@ -60,7 +61,7 @@ Check that:
 pulses every 10 seconds) to the parallel port
 
 If the above works, configure the system to run SyncDaemon automatically at the startup. For that add a line:  
-`nohup ~videomeg/VideoMEG/SyncDaemon/Release/SyncDaemon 12304 255 &`
+`nohup /opt/VideoMEG-0.1/SyncDaemon/Release/SyncDaemon 12304 255 &`
 
 to /etc/rc.local. After rebooting SyncDaemon should be in the list of running processes and computer's parallel port should output timing pulses.
 
@@ -71,7 +72,8 @@ You need to perform the steps below for every user that needs to run the videoME
 Run:  
 `sudo adduser <user> videomegusers`
 
-This should give the user \<user\> permissions to elevate process priority (you might need to restart the computer for the changes to take effect). If the permissions are not properly set, the videoMEG software won't be able to increase the priority of the critical acquisition threads, potentially leading to all kinds of problems. However, it will work anyway, but will print a warning message to the command line.
+This should give the user \<user\> permissions to elevate process priority (you might need to restart the computer for the changes to take effect).  
+**NOTE: If the permissions are not properly set, the videoMEG software won't be able to increase the priority of the critical acquisition threads, potentially leading to all kinds of problems. It will run nevertheless, but will print a warning message to the command line.**
 
 ### Create the folder for storing the audio/video data
 Create the folder for storing audio and video data. The folder name is specified in the ~/.config/Elekta/VideoRecStation.conf file. The file has a line “data\_storage\_path=...”, containing a name of a folder that should be created. Make sure the folder is writable by the videomeg user.
