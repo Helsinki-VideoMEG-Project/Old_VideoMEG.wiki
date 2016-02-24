@@ -47,11 +47,11 @@ and give all the users in the videomegusers group permisions to elevate their pr
 `@videomegusers - rtprio 95`  
 to /etc/security/limits.conf. 
 
-### Set up the SyncDaemon
+### Set up SyncDaemon
 Make sure that SyncDaemon program works. Run  
 `sudo /opt/VideoMEG-0.1/SyncDaemon/Release/SyncDaemon 12304 255`
 
-The number 12304 above (12304 decimal = 3010 hex) specifies the address that is used for accessing the parallel port. The address should be specified in decimal notation. Depending on your hardware, you might want to use 12304, 888 (378 hex), 632 (278 hex), 956 (3BC hex), or something else.  The command ´cat /proc/ioports | grep parport´ may be useful for finding out the correct number.
+The number 12304 above (12304 decimal = 3010 hex) specifies the address that is used for accessing the parallel port. The address should be specified in decimal notation. Depending on your hardware, you might want to use 12304, 888 (378 hex), 632 (278 hex), 956 (3BC hex), or something else.  The command `cat /proc/ioports | grep parport` may be useful for finding out the correct number.
 
 Check that:  
 1. SyncDaemon produces no error messages  
