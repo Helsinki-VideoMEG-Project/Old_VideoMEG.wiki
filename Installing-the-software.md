@@ -27,19 +27,16 @@ Unzip the file to /opt:
 This should create a folder VideoMEG-0.1 containing all the VideoMEG software in /opt.
 
 ### Set up the firewire drivers
-For interfacing the video camera we use 'AVT Fire4Linux' package provided by the camera manufacturer (www.alliedvisiontec.com). The package can be either downloaded from the manufacturer's site (use the Ubuntu 64 bit version) or from the 'Third_Party' folder. Fire4Linux seems to contain slightly modified versions of standard Linux 'libdc1394-\*' packages + a test application called cc1394. You can try using standard 'libdc1394-\*' packages from Ubuntu repository instead, it will probably work equally well.
+For interfacing the video camera we use AVT Fire4Linux package provided by the camera manufacturer (www.alliedvisiontec.com). You can find the package in the Third_Party folder. Fire4Linux seems to contain slightly modified versions of standard Linux libdc1394-\* packages + a test application called cc1394. **NOTE: as an alternative, you can try using standard libdc1394-\* packages from Ubuntu repository. It seems to work equally well, however, you cc1394 will not work with these. You can use Linux application called coriander instead.**
 
 To install the drivers just install all the deb packages from the tar archive except the ones that have 'dbg' in the name (to reduce the chances of using the debug version instead of the release one by mistake). Note that you also need to install the package 'libraw1394-dev' from the standard Ubuntu repositories as some of the Fire4Linux packages depend on it.
 
-You can install the drivers by running:  
 `sudo apt-get install libraw1394-dev`  
-`cd ~/VideoMEG/Third_Party`  
-`tar -xf AVTFire4Linux3v0_amd64-Ubuntu.deb.tar`  
+`cd /tmp`  
+`tar -xf /opt/VideoMEG-0.1/VideoMEG/Third_Party/AVTFire4Linux3v0_amd64-Ubuntu.deb.tar`  
 `cd AVTFire4Linux3v0_amd64-Ubuntu_deb`  
 `rm *dbg*`  
 `sudo dpkg -i *.deb`  
-`cd ..`   
-`rm -rf AVTFire4Linux3v0_amd64-Ubuntu_deb`
 
 After installing the drivers, connect the camera to the firewire card and run cc1394. You should be able to start/stop the camera, see the video feed, etc. Note that by default gain and exposure time are set to minimal possible values, you need to adjust these to see anything.
 
