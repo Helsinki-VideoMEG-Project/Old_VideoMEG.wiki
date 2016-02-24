@@ -1,11 +1,10 @@
+## System-wide installation
 ### Install the operating system
 Install Ubuntu 16.04 for amd64. Set up the system without swap, to avoid potential performance issues.
 
 It is highly recommended not to use any fancy things like lvm, raid, etc. since it will make recovering the data from the disk (if the need arises) easier. 
 
 Make sure the computer is connected to the Internet. You should be able to browse the Internet and run a package manager (e.g. apt or synaptic).
-
-**NOTE: The rest of this document assumes that the installation is performed from the 'videomeg' user account. If you run it from another account you'll need to modify the commands accordingly**
 
 ### Do some post-setup configuration
 Disable the screensaver/monitor sleep.
@@ -14,32 +13,14 @@ Run the software update:
 `sudo apt-get update`  
 `sudo apt-get upgrade`
 
-Disable pulseaudio:  
-`sudo sh -c "echo 'manual' > /etc/init/pulseaudio.override"`
+### Download the software to your computer
+Download the release zip file to to your computer. The rest of this document assumes that you have downloaded the file VideoMEG-0.1.zip to your /tmp folder. If you use another release file, you'll need to modify commands accordingly.
 
-You might need to restart the computer for the changes to take effect.
+Unzip the file to /opt:  
+`cd /opt`
+`sudo unzip /tmp/VideoMEG-0.1.zip`
 
-### Copy the software to your computer
-First, install git:  
-`sudo apt-get install git`
-
-Next, clone the VideoMEG GitHub repository to your computer:  
-`cd ~`  
-`git clone https://github.com/andreyzhd/VideoMEG.git`
-
-This should create a folder 'VideoMEG' in the 'videomeg' user's home directory and copy all the VideoMEG files there.
-
-### Set up the config file
-The config file is the place where you specify different system parameters, such as video compression quality, audio sampling frequency, etc. Some of these parameters, like the compression quality, you can modify freely. Others, like the audio sampling rate, need to match you hardware, otherwise the software will not work.
-
-To set up the config file, first create the directory ~/.config/Elekta:  
-`mkdir ~/.config/Elekta`
-
-Then copy the default config file to ~/.config/Elekta:  
-`cp ~/VideoMEG/VideoRecStation/VideoRecStation.conf ~/.config/Elekta`
-
-You might need to modify the parameters 'frames\_per\_period', 'num\_periods', and 'sampling_rate' to make the VideoMEG software work on your system. You can try to guess the correct values for these parameters by looking at the output of openpcm:  
-`~/VideoMEG/Third_Party/Alsa/openpcm`
+This should create a folder VideoMEG-0.1 containing all the VideoMEG software in /opt.
 
 ### Set up the firewire drivers
 For interfacing the video camera we use 'AVT Fire4Linux' package provided by the camera manufacturer (www.alliedvisiontec.com). The package can be either downloaded from the manufacturer's site (use the Ubuntu 64 bit version) or from the 'Third_Party' folder. Fire4Linux seems to contain slightly modified versions of standard Linux 'libdc1394-\*' packages + a test application called cc1394. You can try using standard 'libdc1394-\*' packages from Ubuntu repository instead, it will probably work equally well.
@@ -89,6 +70,20 @@ If the above works, configure the system to run SyncDaemon automatically at the 
 `nohup ~videomeg/VideoMEG/SyncDaemon/Release/SyncDaemon 12304 255 &`
 
 to /etc/rc.local. After rebooting SyncDaemon should be in the list of running processes and computer's parallel port should output timing pulses.
+
+## Per-user configuration
+### Set up the config file
+The config file is the place where you specify different system parameters, such as video compression quality, audio sampling frequency, etc. Some of these parameters, like the compression quality, you can modify freely. Others, like the audio sampling rate, need to match you hardware, otherwise the software will not work.
+
+To set up the config file, first create the directory ~/.config/Elekta:  
+`mkdir ~/.config/Elekta`
+
+Then copy the default config file to ~/.config/Elekta:  
+`cp ~/VideoMEG/VideoRecStation/VideoRecStation.conf ~/.config/Elekta`
+
+You might need to modify the parameters 'frames\_per\_period', 'num\_periods', and 'sampling_rate' to make the VideoMEG software work on your system. You can try to guess the correct values for these parameters by looking at the output of openpcm:  
+`~/VideoMEG/Third_Party/Alsa/openpcm`
+
 
 ### Run the VideoMEG software
 If everything was set up properly you should be able to run the software by executing  
