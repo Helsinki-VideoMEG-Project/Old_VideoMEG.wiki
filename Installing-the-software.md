@@ -33,28 +33,20 @@ To install the drivers just install all the deb packages from the tar archive ex
 
 `sudo apt-get install libraw1394-dev`  
 `cd /tmp`  
-`tar -xf /opt/VideoMEG-0.1/VideoMEG/Third_Party/AVTFire4Linux3v0_amd64-Ubuntu.deb.tar`  
+`tar -xf /opt/VideoMEG-0.1/Third_Party/AVTFire4Linux3v0_amd64-Ubuntu.deb.tar`  
 `cd AVTFire4Linux3v0_amd64-Ubuntu_deb`  
 `rm *dbg*`  
 `sudo dpkg -i *.deb`  
 
 After installing the drivers, connect the camera to the firewire card and run cc1394. You should be able to start/stop the camera, see the video feed, etc. Note that by default gain and exposure time are set to minimal possible values, you need to adjust these to see anything.
 
-### Create the folder for storing the audio/video data
-Create the folder for storing audio and video data. The folder name is specified in the ~/.config/Elekta/VideoRecStation.conf file. The file has a line “data\_storage\_path=...”, containing a name of a folder that should be created. Make sure the folder is writable by the videomeg user.
-
 ### Set up process priority permissions
-The program needs permissions to elevate process static priorities to work properly. You need to give this permissions to every user that is going to run the program. To achieve this, first create a group 'videomegusers'
+The program needs permissions to elevate process static priorities to work properly. You need to give this permissions to every user that is going to run the program. To achieve this, create a group videomegusers
 `sudo addgroup videomegusers`  
 
-Next, give all the users in the 'videomegusers' group permisions to elevate their processes priority. For that, add the line  
+and give all the users in the videomegusers group permisions to elevate their processes priority. For that, add the line  
 `@videomegusers - rtprio 95`  
 to /etc/security/limits.conf. 
-
-Finally, add each user that needs to run the program to the group 'videomegusers'
-`sudo adduser <user> videomegusers`
-
-You might need to restart the computer for the changes to take effect. If the permissions are not properly set, the video-MEG software will work anyway, but will print a warning message to the command line.
 
 ### Set up the SyncDaemon
 Make sure that SyncDaemon program works. Run  
@@ -73,6 +65,15 @@ If the above works, configure the system to run SyncDaemon automatically at the 
 to /etc/rc.local. After rebooting SyncDaemon should be in the list of running processes and computer's parallel port should output timing pulses.
 
 ## User-specific configuration
+
+Add each user that needs to run the program to the group 'videomegusers'
+`sudo adduser <user> videomegusers`
+
+You might need to restart the computer for the changes to take effect. If the permissions are not properly set, the video-MEG software will work anyway, but will print a warning message to the command line.
+
+### Create the folder for storing the audio/video data
+Create the folder for storing audio and video data. The folder name is specified in the ~/.config/Elekta/VideoRecStation.conf file. The file has a line “data\_storage\_path=...”, containing a name of a folder that should be created. Make sure the folder is writable by the videomeg user.
+
 ### Set up the config file
 The config file is the place where you specify different system parameters, such as video compression quality, audio sampling frequency, etc. Some of these parameters, like the compression quality, you can modify freely. Others, like the audio sampling rate, need to match you hardware, otherwise the software will not work.
 
