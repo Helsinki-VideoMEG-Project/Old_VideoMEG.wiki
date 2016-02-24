@@ -11,8 +11,6 @@ It is highly recommended not to use any fancy things like lvm, raid, etc. since 
 Make sure the computer is connected to the Internet. You should be able to browse the Internet and run a package manager (e.g. apt or synaptic).
 
 ### Do some post-setup configuration
-Disable the screensaver/monitor sleep.
-
 Run the software update:  
 `sudo apt-get update`  
 `sudo apt-get upgrade`
@@ -28,7 +26,7 @@ This should create a folder VideoMEG-0.1 containing all the VideoMEG software in
 
 ### Set up the firewire drivers
 For interfacing the video camera we use AVT Fire4Linux package provided by the camera manufacturer (www.alliedvisiontec.com). You can find the package in the Third_Party folder. Fire4Linux seems to contain slightly modified versions of standard Linux libdc1394-\* packages + a test application called cc1394.  
-**NOTE: as an alternative, you can try using standard libdc1394-\* packages from Ubuntu repository. It seems to work equally well, however, you cc1394 will not work with these. You can use Linux application called coriander instead.**
+**NOTE: as an alternative, you can try using standard libdc1394-\* packages from Ubuntu repository. It seems to work equally well, however, cc1394 will not work with these. You can use Linux application called coriander instead.**
 
 To install the drivers just install all the deb packages from the tar archive except the ones that have 'dbg' in the name (to reduce the chances of using the debug version instead of the release one by mistake). Note that you also need to install the package 'libraw1394-dev' from the standard Ubuntu repositories as some of the Fire4Linux packages depend on it.
 
@@ -60,7 +58,7 @@ Check that:
 2. after a short period of time (less than a few minutes) it starts outputting timing pulses (a train of 
 pulses every 10 seconds) to the parallel port
 
-If the above works, configure the system to run SyncDaemon automatically at the startup. For that add a line:  
+If the above works, configure the system to run SyncDaemon automatically at the startup. For that add the line:  
 `nohup /opt/VideoMEG-0.1/SyncDaemon/Release/SyncDaemon 12304 255 &`
 
 to /etc/rc.local. After rebooting SyncDaemon should be in the list of running processes and computer's parallel port should output timing pulses.
