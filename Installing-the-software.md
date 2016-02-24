@@ -65,11 +65,13 @@ If the above works, configure the system to run SyncDaemon automatically at the 
 to /etc/rc.local. After rebooting SyncDaemon should be in the list of running processes and computer's parallel port should output timing pulses.
 
 ## User-specific configuration
+You need to perform the steps below for every user that needs to run the videoMEG software.
 
-Add each user that needs to run the program to the group 'videomegusers'
+### Add the user to the videomegusers group
+Run:
 `sudo adduser <user> videomegusers`
 
-You might need to restart the computer for the changes to take effect. If the permissions are not properly set, the video-MEG software will work anyway, but will print a warning message to the command line.
+This should give the user <user> permissions to elevate process priority (you might need to restart the computer for the changes to take effect). If the permissions are not properly set, the videoMEG software won't be able to increase the priority of the critical acquisition threads, potentially leading to all kinds of problems. However, it will work anyway, but will print a warning message to the command line.
 
 ### Create the folder for storing the audio/video data
 Create the folder for storing audio and video data. The folder name is specified in the ~/.config/Elekta/VideoRecStation.conf file. The file has a line “data\_storage\_path=...”, containing a name of a folder that should be created. Make sure the folder is writable by the videomeg user.
