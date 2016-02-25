@@ -91,15 +91,14 @@ Then copy the default config file to ~/.config/HelsinkiVideoMEG:
 `cp /opt/VideoMEG-0.1/VideoRecStation/VideoRecStation.conf ~/.config/HelsinkiVideoMEG`
 
 Modify the parameter data\_storage\_path in the config file to point to the folder where you want to store the video/audio data. You might also need to modify the parameters 'frames\_per\_period', 'num\_periods', and 'sampling_rate' to make the VideoMEG software work on your system. You can try to guess the correct values for these parameters by looking at the output of openpcm:  
-`/opt/VideoMEG-1.0/Third_Party/Alsa/openpcm`
+`/opt/VideoMEG-0.1/Third_Party/Alsa/openpcm`
 
 ### Run the VideoMEG software
 If everything was set up properly you should be able to run the software by executing  
-`/opt/VideoMEG-1.0/VideoRecStation/Release/VideoRecStation`
-
+`VideoRecStation`
 
 ### Add the VideoMEG to the Science section of Dash
-`cp ~/VideoMEG/VideoRecStation/VideoRecStation.desktop ~/.local/share/applications`  
+`cp /opt/VideoMEG-0.1/VideoRecStation/VideoRecStation.desktop ~/.local/share/applications`  
 Navigate the file browser to `~/.local/share/applications` and double-click the VideoRecStation icon. This should start the application. The VideoRecStation icon should appear on the Unity toolbar. Right-click the icon and select "Lock to Launcher".
 
 ### Set up the development environment (optional)
