@@ -49,7 +49,7 @@ to /etc/security/limits.conf.
 
 ### Set up SyncDaemon
 Make sure that SyncDaemon program works. Run  
-`sudo /opt/VideoMEG-0.1/SyncDaemon/Release/SyncDaemon 12304 255`
+`sudo /opt/VideoMEG-0.1/SyncDaemon/SyncDaemon 12304 255`
 
 The number 12304 above (12304 decimal = 3010 hex) specifies the address that is used for accessing the parallel port. The address should be specified in decimal notation. Depending on your hardware, you might want to use 12304, 888 (378 hex), 632 (278 hex), 956 (3BC hex), or something else.  The command `cat /proc/ioports | grep parport` may be useful for finding out the correct number.
 
@@ -59,42 +59,44 @@ Check that:
 pulses every 10 seconds) to the parallel port
 
 If the above works, configure the system to run SyncDaemon automatically at the startup. For that add the line:  
-`nohup /opt/VideoMEG-0.1/SyncDaemon/Release/SyncDaemon 12304 255 &`
+`nohup /opt/VideoMEG-0.1/SyncDaemon/SyncDaemon 12304 255 &`
 
 to /etc/rc.local. After rebooting SyncDaemon should be in the list of running processes and computer's parallel port should output timing pulses.
+
+### Add the VideoMEG to the system path
+`sudo ln -s /opt/VideoMEG-0.1/VideoRecStation/Release/VideoRecStation /usr/local/bin/VideoRecStation`
 
 ## User-specific configuration
 You need to perform the steps below for every user that needs to run the videoMEG software.
 
 ### Add the user to the videomegusers group
-Run:  
 `sudo adduser <user> videomegusers`
 
 This should give the user \<user\> permissions to elevate process priority (you might need to restart the computer for the changes to take effect).  
 **NOTE: If the permissions are not properly set, the videoMEG software won't be able to increase the priority of the critical acquisition threads, potentially leading to all kinds of problems. It will run nevertheless, but will print a warning message to the command line.**
 
 ### Create the folder for storing the audio/video data
-Create the folder for storing audio and video data. The folder name is specified in the ~/.config/Elekta/VideoRecStation.conf file. The file has a line “data\_storage\_path=...”, containing a name of a folder that should be created. Make sure the folder is writable by the videomeg user.
+Create the folder for storing audio and video data. Make sure the folder is writable by the user.
+
+### Log in with the user's credentials
+Log into the account of the user that will run the videoMEG software. The steps described below show be performed from that user's account.
 
 ### Set up the config file
 The config file is the place where you specify different system parameters, such as video compression quality, audio sampling frequency, etc. Some of these parameters, like the compression quality, you can modify freely. Others, like the audio sampling rate, need to match you hardware, otherwise the software will not work.
 
-To set up the config file, first create the directory ~/.config/Elekta:  
-`mkdir ~/.config/Elekta`
+To set up the config file, first create the directory .config/HelsinkiVideoMEG in the user's home directory:  
+`mkdir ~/.config/HelsinkiVideoMEG`
 
-Then copy the default config file to ~/.config/Elekta:  
-`cp ~/VideoMEG/VideoRecStation/VideoRecStation.conf ~/.config/Elekta`
+Then copy the default config file to ~/.config/HelsinkiVideoMEG:  
+`cp /opt/VideoMEG-0.1/VideoRecStation/VideoRecStation.conf ~/.config/HelsinkiVideoMEG`
 
-You might need to modify the parameters 'frames\_per\_period', 'num\_periods', and 'sampling_rate' to make the VideoMEG software work on your system. You can try to guess the correct values for these parameters by looking at the output of openpcm:  
-`~/VideoMEG/Third_Party/Alsa/openpcm`
-
+Modify the parameter data\_storage\_path in the config file to point to the folder where you want to store the video/audio data. You might also need to modify the parameters 'frames\_per\_period', 'num\_periods', and 'sampling_rate' to make the VideoMEG software work on your system. You can try to guess the correct values for these parameters by looking at the output of openpcm:  
+`/opt/VideoMEG-1.0/Third_Party/Alsa/openpcm`
 
 ### Run the VideoMEG software
 If everything was set up properly you should be able to run the software by executing  
-`~/VideoMEG/VideoRecStation/Release/VideoRecStation`
+`/opt/VideoMEG-1.0/VideoRecStation/Release/VideoRecStation`
 
-### Add the VideoMEG to the system path
-`sudo ln -s ~/VideoMEG/VideoRecStation/Release/VideoRecStation /usr/local/bin/VideoRecStation`
 
 ### Add the VideoMEG to the Science section of Dash
 `cp ~/VideoMEG/VideoRecStation/VideoRecStation.desktop ~/.local/share/applications`  
