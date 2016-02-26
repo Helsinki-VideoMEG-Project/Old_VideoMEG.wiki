@@ -75,9 +75,6 @@ You need to perform the steps below for every user that needs to run the videoME
 This should give the user \<user\> permissions to elevate process priority (you might need to restart the computer for the changes to take effect).  
 **NOTE: If the permissions are not properly set, the videoMEG software won't be able to increase the priority of the critical acquisition threads, potentially leading to all kinds of problems. It will run nevertheless, but will print a warning message to the command line.**
 
-### Create the folder for storing the audio/video data
-Create the folder for storing audio and video data. Make sure the folder is writable by the user.
-
 ### Log in with the user's credentials
 Log into the account of the user that will run the videoMEG software. The steps described below show be performed from that user's account.
 
@@ -92,6 +89,7 @@ Then copy the default config file to ~/.config/HelsinkiVideoMEG:
 
 Modify the parameter data\_storage\_path in the config file to point to the folder where you want to store the video/audio data. You might also need to modify the parameters 'frames\_per\_period', 'num\_periods', and 'sampling_rate' to make the VideoMEG software work on your system. You can try to guess the correct values for these parameters by looking at the output of openpcm:  
 `/opt/VideoMEG-0.1/Third_Party/Alsa/openpcm`
+**NOTE: By default the videoMEG software accesses the sound card through pulseaudio daemon. As pulseaudio might introduce additional delay, you might want consider bypassing it and accessing the ALSA layer directly.**
 
 ### Run the VideoMEG software
 If everything was set up properly you should be able to run the software by executing  
