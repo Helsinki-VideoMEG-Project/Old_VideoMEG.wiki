@@ -10,10 +10,13 @@ It is highly recommended not to use any fancy things like lvm, raid, etc. since 
 
 Make sure the computer is connected to the Internet. You should be able to browse the Internet and run a package manager (e.g. apt or synaptic).
 
-### Do some post-setup configuration
+### Do some post-setup configuration (optional, but recommended)
 Run the software update:  
 `sudo apt-get update`  
 `sudo apt-get upgrade`
+
+Install the optimized versiom of the JPEG library:  
+`sudo apt-get install libjpeg-turbo8`
 
 ### Download the software to your computer
 Download the release zip file to to your computer. The rest of this document assumes that you have downloaded the file VideoMEG-0.1.zip to your /tmp folder. If you use another release file, you'll need to modify commands accordingly.
