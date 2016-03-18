@@ -103,6 +103,6 @@ If everything was set up properly you should be able to run the software by exec
 Navigate the file browser to `~/.local/share/applications` and double-click the VideoRecStation icon. This should start the application. The VideoRecStation icon should appear on the Unity toolbar. Right-click the icon and select "Lock to Launcher".
 
 ### Set up the development environment (optional)
-You can skip this step if you are only interested in using the software without modifying it.
+You can skip this step if you are only interested in using the software without modifying it.  
 `sudo apt-get install libjpeg8-dev libasound2-dev qtcreator qt5-default`
 
