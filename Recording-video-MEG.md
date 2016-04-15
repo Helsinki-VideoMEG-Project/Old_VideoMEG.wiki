@@ -1,1 +1,0 @@
-To get started with recording the video, you, in a nutshell, need to do 2 things: [get and assemble the hardware](Assembling-the-hardware), and [install the software](Installing-the-software).

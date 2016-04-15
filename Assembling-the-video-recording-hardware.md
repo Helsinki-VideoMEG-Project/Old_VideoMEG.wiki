@@ -23,7 +23,7 @@ Once you know the above two parameters, you can calculate the viewing angle you 
 6. **Video recording computer.** The computer should have a 64-bit CPU ("amd64" architecture). Probably, any reasonably modern office PC will do. 4 GB of memory and 500 GB hard drive should be enough. Additionally:  
   - The computer should have a parallel port. As most modern computers don't have one, you probably need to use a separate parallel port card (typically, PCI-, or PCI-E-based).
   - The computer needs to have a GOF firewire port. You can get a GOF firewire card from Allied Vision Technologies (for example, model FWB1GLCPCIE1X10).
-  - All the hardware should work with Ubuntu Linux 14.04, amd64 version.    
+  - All the hardware should work with Ubuntu Linux 16.04, amd64 version.    
     
 
 
