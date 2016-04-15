@@ -1,7 +1,7 @@
 Audio and video is stored in *.aud and *.vid files; if there are multiple video cameras, each camera's video is stored in a separate *.vid file. All the data in the files is packed in the little-endian convention. The file content is described below in the order of it's appearance in the file. The general structure of the file is:  
  1. Magic string. The string is “ELEKTA_VIDEO_FILE” for video files and “ELEKTA_AUDIO_FILE” for audio files.  
  2. Format version number. This is a 32 bit integer specifying the format version.  
-Format of the rest of the file is version – dependent.  
+Format of the rest of the file is version-dependent.  
 
 ## Version 0
 The audio file also has 2 more 32-bit integers describing sampling rate and number of channels respectively. The rest of the both types of files is filled with data blocks. Each data block consists of:  
