@@ -1,4 +1,3 @@
-### Why use video?
 There are many reasons why you want to record a video (and audio) from your patient/subject during an MEG procedure:  
 
 1. Video helps to detect many problems:
