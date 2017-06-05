@@ -7,8 +7,8 @@ The essential components are:
 The camera is available in black-and-white and color versions. The video recording software supports both. The black-and-white version is somewhat more sensitive to infrared light, however, from my experience, the difference is insignificant in the video-MEG recordings.  
 
 2. **Lens.** If you choose a Stingray F-033 camera, you will need a lens with a C-mount. The main parameter to consider when selecting a lens is a viewing angle. Which viewing angle is best for you depends on two things:
-  - how far away from the participant you place the camera
-  - how wide or narrow view of the participant and the surroundings you want to have  
+    - how far away from the participant you place the camera
+    - how wide or narrow view of the participant and the surroundings you want to have  
 Once you know the above two parameters, you can calculate the viewing angle you need (or, more exactly, the two viewing angles, since the angle is specified separately for the vertical and horizontal directions). The exact details of the calculation are left as an excercise for the reader.  
   After you decide which viewing angle you want, you select the lens accordingly. Note that the same lens will have different viewing angles for different sensor sizes (for Stingray F-033 the size is *Type 1/2*). Also, it may be a smart idea to buy a zoom lense that allows adjusting the viewing angle within a certain range.
   Additionally, if you want the IR capabilities, make sure that the lens is IR-corrected.  
@@ -21,10 +21,10 @@ Once you know the above two parameters, you can calculate the viewing angle you 
 5. **Mount adapter plate for the camera.** You probably want to mount the camera on a tripod or wall mount. Most of these use *1/4-20 UNC* thread nowadays. To mount the camera on one of these, you will need an adapter plate that can be ordered from the camera manufacturer.  
 
 6. **Video recording computer.** The computer should have a 64-bit CPU (the so-called "amd64" architecture. Note that despite its' name it can be eiter AMD or Intel). Probably, any reasonably modern office PC will do. 4 GB of memory and 500 GB hard drive should be enough. Additionally:  
-  - The computer should have a parallel port. As most modern computers don't have one, you probably need to use a separate parallel port card (typically, PCI-, or PCI-E-based).
-  - The computer needs to have a GOF firewire port. You can get a GOF firewire card from Allied Vision Technologies (for example, model FWB1GLCPCIE1X10).
-  - The computer should be equipped with a Linux-compatible soundcard. Most likely, that will be no problem.
-  - All the hardware should work with Ubuntu Linux 16.04, amd64 version.  
+    - The computer should have a parallel port. As most modern computers don't have one, you probably need to use a separate parallel port card (typically, PCI-, or PCI-E-based).
+    - The computer needs to have a GOF firewire port. You can get a GOF firewire card from Allied Vision Technologies (for example, model FWB1GLCPCIE1X10).
+    - The computer should be equipped with a Linux-compatible soundcard. Most likely, that will be no problem.
+    - All the hardware should work with Ubuntu Linux 16.04, amd64 version.  
 
 7. **Parallel port cable.** You need a cable to connect the output of the computer's parallel port to the trigger input of your MEG machine. Probably the easiest way to get one is to solder it yourself.  
 
