@@ -20,10 +20,12 @@ Once you know the above two parameters, you can calculate the viewing angle you 
 
 5. **Mount adapter plate for the camera.** You probably want to mount the camera on a tripod or wall mount. Most of these use *1/4-20 UNC* thread nowadays. To mount the camera on one of these, you will need an adapter plate that can be ordered from the camera manufacturer.  
 
-6. **Video recording computer.** The computer should have a 64-bit CPU ("amd64" architecture). Probably, any reasonably modern office PC will do. 4 GB of memory and 500 GB hard drive should be enough. Additionally:  
+6. **Video recording computer.** The computer should have a 64-bit CPU (the so-called "amd64" architecture. Note that despite its' name it can be eiter AMD or Intel). Probably, any reasonably modern office PC will do. 4 GB of memory and 500 GB hard drive should be enough. Additionally:  
   - The computer should have a parallel port. As most modern computers don't have one, you probably need to use a separate parallel port card (typically, PCI-, or PCI-E-based).
   - The computer needs to have a GOF firewire port. You can get a GOF firewire card from Allied Vision Technologies (for example, model FWB1GLCPCIE1X10).
+  - The computer should be equipped with a Linux-compatible soundcard. Most likely, that will be no problem.
   - All the hardware should work with Ubuntu Linux 16.04, amd64 version.  
 
-7. **Parallel port cable.** You need a cable to connect the output of the computer's parallel port a trigger input of your MEG machine. Probably the easiest way to get one is to solder it yourself.
+7. **Parallel port cable.** You need a cable to connect the output of the computer's parallel port to the trigger input of your MEG machine. Probably the easiest way to get one is to solder it yourself.  
 
+8. **Microphone.** The video recording computer will record the audio from the sound card's input. It's up to you to decide what to connect there, if anything. At our site, we use Sennheiser's MO 2000 optical microphone with custom-ordered 30-meter-long optical fiber, which seems to be no longer available from the manufacturer. You can try shopping for another optical microphone or use an electret microphone, which is much cheaper, but trickier to get into the shielded room.
