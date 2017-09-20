@@ -66,6 +66,13 @@ If the above works, configure the system to run SyncDaemon automatically at the 
 
 to /etc/rc.local. After rebooting SyncDaemon should be in the list of running processes and computer's parallel port should output timing pulses.
 
+### Disable PulseAudio (optional)
+The VideoMEG software uses ALSA API for talking to the sound card, and is designed with the assumption that ALSA is the only sound system on the computer. It will still work on systems that have PulseAudio in addition to ALSA, but you may want to disable PulseAudio, for example, to simplify troubleshootng. To globally disable PulseAudio, make sure that the file /etc/pulse/client.conf contains an (uncommented) line:  
+`autospawn = no`
+
+and reboot the computer.  
+**NOTE: Disabling PulseAudio might make the VideoMEG software more picky about the audio parameters ('frames\_per\_period', 'num\_periods', and 'sampling_rate') in the configuration file (see the [section on config file](#config_setup) below).**
+
 ### Add the VideoMEG to the system path
 `sudo ln -s /opt/VideoMEG-0.1/VideoRecStation/Release/VideoRecStation /usr/local/bin/VideoRecStation`
 
@@ -81,7 +88,7 @@ This should give the user \<user\> permissions to elevate process priority (you 
 ### Log in with the user's credentials
 Log into the account of the user that will run the videoMEG software. The steps described below show be performed from that user's account.
 
-### Set up the config file
+### <a name="config_setup"></a>Set up the config file
 The config file is the place where you specify different system parameters, such as video compression quality, audio sampling frequency, etc. Some of these parameters, like the compression quality, you can modify freely. Others, like the audio sampling rate, need to match you hardware, otherwise the software will not work.
 
 To set up the config file, first create the directory .config/HelsinkiVideoMEG in the user's home directory:  
@@ -92,7 +99,6 @@ Then copy the default config file to ~/.config/HelsinkiVideoMEG:
 
 Modify the parameter data\_storage\_path in the config file to point to the folder where you want to store the video/audio data. You might also need to modify the parameters 'frames\_per\_period', 'num\_periods', and 'sampling_rate' to make the VideoMEG software work on your system. You can try to guess the correct values for these parameters by looking at the output of openpcm:  
 `/opt/VideoMEG-0.1/Third_Party/Alsa/openpcm`
-**NOTE: By default the videoMEG software accesses the sound card through pulseaudio daemon. As pulseaudio might introduce additional delay, you might want consider bypassing it and accessing the ALSA layer directly.**
 
 ### Run the VideoMEG software
 If everything was set up properly you should be able to run the software by executing  
