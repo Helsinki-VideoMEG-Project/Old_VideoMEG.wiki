@@ -67,7 +67,7 @@ If the above works, configure the system to run SyncDaemon automatically at the 
 to /etc/rc.local. After rebooting SyncDaemon should be in the list of running processes and computer's parallel port should output timing pulses.
 
 ### Disable PulseAudio (optional)
-The VideoMEG software uses ALSA API for talking to the sound card, and is designed with the assumption that ALSA is the only sound system on the computer. It will still work on systems that have PulseAudio in addition to ALSA, but you may want to disable PulseAudio, for example, to simplify troubleshootng. To globally disable PulseAudio, make sure that the file /etc/pulse/client.conf contains an (uncommented) line:  
+The VideoMEG software uses ALSA API for talking to the sound card, and is designed with the assumption that ALSA is the only sound system on the computer. It will still work on systems that have PulseAudio in addition to ALSA, but you may want to disable PulseAudio, for example, to simplify troubleshootng. To globally disable PulseAudio, make sure that the file /etc/pulse/client.conf contains the (uncommented) line:  
 `autospawn = no`
 
 and reboot the computer.  
