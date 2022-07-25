@@ -1,0 +1,16 @@
+@Article{Zhdanov2018,
+  author    = {Zhdanov, Andrey and Nurminen, Jussi and Larson, Eric},
+  title     = {{Helsinki} {VideoMEG} {Project}: {Augmenting} magnetoencephalography with synchronized video recordings},
+  journal   = {{MethodsX}},
+  year      = {2018},
+  volume    = {5},
+  pages     = {234--243},
+  doi       = {10.1016/j.mex.2018.01.002},
+  url       = {http://www.sciencedirect.com/science/article/pii/S2215016118300074},
+  file      = {:files/Zhdanov et al 2018.pdf:PDF},
+  keywords  = {Video-magnetoencephalography (Video-MEG), Biomagnetics, Magnetoencephalography, Epilepsy, Video recording},
+  owner     = {andrey},
+  publisher = {Elsevier},
+  timestamp = {2018.04.10},
+}
+
