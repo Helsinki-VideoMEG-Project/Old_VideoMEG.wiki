@@ -8,9 +8,5 @@
 [Analyzing video-MEG](Analyzing-video-MEG)  
 - [Python video-MEG analysis tools](Python-video-MEG-analysis-tools)  
 
-Other  
-- [Motion Magnification](Motion-magnification)  
-- [Installing Matlab engine for Python](Intalling-Matlab-engine-for-Python)   
-
 [File format description](File-format-description)  
 [How to cite us](How-to-cite-us)
