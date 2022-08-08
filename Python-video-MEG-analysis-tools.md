@@ -29,7 +29,9 @@ Install the python video-MEG tools into the environment. If you only want to
 use the tools, and are not interested in modifying their code, run  
 `pip install .`  
 In this case the setup will copy all the necessary files to your anaconda
-environment, so you can delete the `~/VideoMEG` folder immediately afterwards.  
+environment, so you can delete the `~/VideoMEG` folder immediately afterwards.
+Note, however, that setup does not copy the python example files that reside in
+`~/VideoMEG/examples`.  
   
 Alternatively, if you want to set up an environment for developing the tools,
 run  
@@ -60,4 +62,10 @@ you can try to recover the beginning of the file with something like:
   
 If you have video files recorded simultaneously from two cameras, you can merge them
 into a single avi file showing them side-by-side (albeit without audio) by running  
-`pvm_merge.py /path/to/first/videofile.vid /path/to/second/videofile.vid /path/to/output/file.avi`
+`pvm_merge.py /path/to/first/videofile.vid /path/to/second/videofile.vid /path/to/output/file.avi`  
+
+## Running the examples  
+You can some python examples in the `~VideoMEG/examples` folder. To run them you will need to install matplotlib and mne:  
+`conda install matplotlib mne -c conda-forge`  
+
+
